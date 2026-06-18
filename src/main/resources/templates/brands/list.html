@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Производители</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background-color: #f5f5f5; }
+        table { border-collapse: collapse; width: 100%; background-color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+        .btn { padding: 5px 12px; margin: 2px; text-decoration: none; display: inline-block; border-radius: 4px; font-size: 12px; }
+        .btn-add { background-color: #4CAF50; color: white; padding: 8px 16px; font-size: 14px; }
+        .btn-edit { background-color: #2196F3; color: white; }
+        .btn-delete { background-color: #f44336; color: white; }
+        .btn-view { background-color: #ff9800; color: white; }
+        .nav { margin-bottom: 20px; background-color: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+        .nav a:hover { color: #4CAF50; }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/balls">🏀 Мячи</a> | 
+        <a href="/rackets">🎾 Ракетки</a> | 
+        <a href="/brands">🏭 Производители</a>
+    </div>
+    
+    <h1>🏭 Производители</h1>
+    <a href="/brands/add" class="btn btn-add">+ Добавить производителя</a>
+    
+    <br><br>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Страна</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="brand : ${brands}">
+                <td th:text="${brand.id}">...<\/td>
+                <td th:text="${brand.name}">...<\/td>
+                <td th:text="${brand.country}">...<\/td>
+                <td>
+                    <a th:href="@{/brands/view/{id}(id=${brand.id})}" class="btn btn-view">👁 Просмотр</a>
+                    <a th:href="@{/brands/edit/{id}(id=${brand.id})}" class="btn btn-edit">✏ Ред</a>
+                    <a th:href="@{/brands/delete/{id}(id=${brand.id})}" class="btn btn-delete" onclick="return confirm('Удалить производителя?')">🗑 Удл</a>
+                <\/td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
